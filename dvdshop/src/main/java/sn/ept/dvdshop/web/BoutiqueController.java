@@ -1,5 +1,6 @@
 package sn.ept.dvdshop.web;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import sn.ept.dvdshop.model.Boutique;
@@ -16,6 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/boutiques")
 @CrossOrigin(origins = "http://localhost:4200")
+@RequiredArgsConstructor
 public class BoutiqueController {
 
     public record BoutiqueDto(Long id, String code, String nom, String ville, String devise) {
@@ -28,11 +30,6 @@ public class BoutiqueController {
 
     private final BoutiqueRepository boutiques;
     private final TarifFilmRepository tarifs;
-
-    public BoutiqueController(BoutiqueRepository boutiques, TarifFilmRepository tarifs) {
-        this.boutiques = boutiques;
-        this.tarifs = tarifs;
-    }
 
     @GetMapping
     @Transactional(readOnly = true)

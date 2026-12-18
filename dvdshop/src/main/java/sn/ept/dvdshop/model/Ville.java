@@ -1,9 +1,16 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "ville", uniqueConstraints = @UniqueConstraint(name = "uk_ville_nom_pays", columnNames = {"nom", "pays_id"}))
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Ville extends BaseEntity {
 
     @Column(nullable = false, length = 80)
@@ -13,29 +20,8 @@ public class Ville extends BaseEntity {
     @JoinColumn(name = "pays_id", nullable = false, foreignKey = @ForeignKey(name = "fk_ville_pays"))
     private Pays pays;
 
-    protected Ville() {
-    }
-
     public Ville(String nom, Pays pays) {
         this.nom = nom;
-        this.pays = pays;
-    }
-
-    // --- accesseurs ---
-
-    public String getNom() {
-        return nom;
-    }
-
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
-
-    public Pays getPays() {
-        return pays;
-    }
-
-    public void setPays(Pays pays) {
         this.pays = pays;
     }
 }

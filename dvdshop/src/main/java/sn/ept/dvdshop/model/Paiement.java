@@ -1,6 +1,10 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import sn.ept.dvdshop.model.Enums.ModePaiement;
@@ -14,6 +18,9 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Table(name = "paiement", indexes = @Index(name = "idx_paiement_boutique_date", columnList = "boutique_id, date_paiement"))
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Paiement extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -47,9 +54,6 @@ public class Paiement extends BaseEntity {
     @Column(name = "date_paiement", nullable = false)
     private LocalDateTime datePaiement;
 
-    protected Paiement() {
-    }
-
     public static Paiement pourLocation(Location location, ModePaiement mode) {
         Paiement p = new Paiement();
         p.location = location;
@@ -72,71 +76,5 @@ public class Paiement extends BaseEntity {
         p.mode = mode;
         p.datePaiement = vente.getDateVente();
         return p;
-    }
-
-    // --- accesseurs ---
-
-    public Boutique getBoutique() {
-        return boutique;
-    }
-
-    public void setBoutique(Boutique boutique) {
-        this.boutique = boutique;
-    }
-
-    public Client getClient() {
-        return client;
-    }
-
-    public void setClient(Client client) {
-        this.client = client;
-    }
-
-    public Employe getEmploye() {
-        return employe;
-    }
-
-    public void setEmploye(Employe employe) {
-        this.employe = employe;
-    }
-
-    public BigDecimal getMontant() {
-        return montant;
-    }
-
-    public void setMontant(BigDecimal montant) {
-        this.montant = montant;
-    }
-
-    public Location getLocation() {
-        return location;
-    }
-
-    public void setLocation(Location location) {
-        this.location = location;
-    }
-
-    public Vente getVente() {
-        return vente;
-    }
-
-    public void setVente(Vente vente) {
-        this.vente = vente;
-    }
-
-    public ModePaiement getMode() {
-        return mode;
-    }
-
-    public void setMode(ModePaiement mode) {
-        this.mode = mode;
-    }
-
-    public LocalDateTime getDatePaiement() {
-        return datePaiement;
-    }
-
-    public void setDatePaiement(LocalDateTime datePaiement) {
-        this.datePaiement = datePaiement;
     }
 }

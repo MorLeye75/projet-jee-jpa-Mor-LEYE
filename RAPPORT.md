@@ -442,7 +442,15 @@ De plus, ces types non signés ne correspondent pas aux types Java (`Byte` va ju
 ### Projet
 
 Créé avec Spring Initializr (Spring Boot 4.2.1, Java 21) avec les dépendances *Spring Data JPA*, *MySQL Driver*,
-*Spring Web MVC* et *Validation*.
+*Spring Web MVC* et *Validation*, auxquelles s'ajoute **Lombok** (1.18.48).
+
+Lombok génère à la compilation le code répétitif : `@Getter` / `@Setter` sur les entités (les collections n'ont
+qu'un getter, grâce à `@Setter(AccessLevel.NONE)`, et `BaseEntity` n'expose pas de setter pour `id`, les dates et
+la version), `@NoArgsConstructor(access = PROTECTED)` pour le constructeur sans argument exigé par JPA,
+`@RequiredArgsConstructor` pour l'injection des dépendances par constructeur et `@Slf4j` pour le logger. Les
+entités passent ainsi de 1 472 à 833 lignes, sans changement du schéma généré ni de l'API. Depuis le JDK 23, le
+processeur d'annotations Lombok doit être déclaré explicitement dans `maven-compiler-plugin`
+(`annotationProcessorPaths`).
 
 ```text
 dvdshop/src/main/java/sn/ept/dvdshop/
@@ -478,6 +486,9 @@ Extrait — le prix par boutique, impossible dans l'ancien modèle :
 @Table(name = "tarif_film",
        uniqueConstraints = @UniqueConstraint(name = "uk_tarif_boutique_film",
                                              columnNames = {"boutique_id", "film_id"}))
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class TarifFilm extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "boutique_id", nullable = false, foreignKey = @ForeignKey(name = "fk_tarif_boutique"))

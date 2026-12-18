@@ -1,12 +1,19 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "ligne_vente",
         uniqueConstraints = @UniqueConstraint(name = "uk_ligne_vente_exemplaire", columnNames = "exemplaire_id"))
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class LigneVente extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -21,38 +28,9 @@ public class LigneVente extends BaseEntity {
     @Column(name = "prix_unitaire", nullable = false, precision = 12, scale = 2)
     private BigDecimal prixUnitaire;
 
-    protected LigneVente() {
-    }
-
     LigneVente(Vente vente, Exemplaire exemplaire, BigDecimal prixUnitaire) {
         this.vente = vente;
         this.exemplaire = exemplaire;
-        this.prixUnitaire = prixUnitaire;
-    }
-
-    // --- accesseurs ---
-
-    public Vente getVente() {
-        return vente;
-    }
-
-    public void setVente(Vente vente) {
-        this.vente = vente;
-    }
-
-    public Exemplaire getExemplaire() {
-        return exemplaire;
-    }
-
-    public void setExemplaire(Exemplaire exemplaire) {
-        this.exemplaire = exemplaire;
-    }
-
-    public BigDecimal getPrixUnitaire() {
-        return prixUnitaire;
-    }
-
-    public void setPrixUnitaire(BigDecimal prixUnitaire) {
         this.prixUnitaire = prixUnitaire;
     }
 }

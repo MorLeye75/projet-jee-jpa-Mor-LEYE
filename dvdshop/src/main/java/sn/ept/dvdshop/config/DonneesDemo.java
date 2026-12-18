@@ -1,7 +1,7 @@
 package sn.ept.dvdshop.config;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,9 +18,9 @@ import java.time.LocalDateTime;
  * prix, stocks, employés, locations et ventes.
  */
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class DonneesDemo implements CommandLineRunner {
-
-    private static final Logger log = LoggerFactory.getLogger(DonneesDemo.class);
 
     private final PaysRepository pays;
     private final VilleRepository villes;
@@ -36,27 +36,6 @@ public class DonneesDemo implements CommandLineRunner {
     private final LocationRepository locations;
     private final VenteRepository ventes;
     private final PaiementRepository paiements;
-
-    public DonneesDemo(PaysRepository pays, VilleRepository villes, BoutiqueRepository boutiques,
-                       EmployeRepository employes, ClientRepository clients, LangueRepository langues,
-                       CategorieRepository categories, ActeurRepository acteurs, FilmRepository films,
-                       TarifFilmRepository tarifs, ExemplaireRepository exemplaires,
-                       LocationRepository locations, VenteRepository ventes, PaiementRepository paiements) {
-        this.pays = pays;
-        this.villes = villes;
-        this.boutiques = boutiques;
-        this.employes = employes;
-        this.clients = clients;
-        this.langues = langues;
-        this.categories = categories;
-        this.acteurs = acteurs;
-        this.films = films;
-        this.tarifs = tarifs;
-        this.exemplaires = exemplaires;
-        this.locations = locations;
-        this.ventes = ventes;
-        this.paiements = paiements;
-    }
 
     @Override
     @Transactional

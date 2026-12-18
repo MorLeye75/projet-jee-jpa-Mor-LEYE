@@ -1,6 +1,10 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 
@@ -12,6 +16,9 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "tarif_film",
         uniqueConstraints = @UniqueConstraint(name = "uk_tarif_boutique_film", columnNames = {"boutique_id", "film_id"}))
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class TarifFilm extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -34,9 +41,6 @@ public class TarifFilm extends BaseEntity {
     @Column(name = "cout_remplacement", nullable = false, precision = 12, scale = 2)
     private BigDecimal coutRemplacement;
 
-    protected TarifFilm() {
-    }
-
     public TarifFilm(Boutique boutique, Film film, BigDecimal prixLocation, int dureeLocationJours,
                      BigDecimal prixVente, BigDecimal coutRemplacement) {
         this.boutique = boutique;
@@ -44,56 +48,6 @@ public class TarifFilm extends BaseEntity {
         this.prixLocation = prixLocation;
         this.dureeLocationJours = dureeLocationJours;
         this.prixVente = prixVente;
-        this.coutRemplacement = coutRemplacement;
-    }
-
-    // --- accesseurs ---
-
-    public Boutique getBoutique() {
-        return boutique;
-    }
-
-    public void setBoutique(Boutique boutique) {
-        this.boutique = boutique;
-    }
-
-    public Film getFilm() {
-        return film;
-    }
-
-    public void setFilm(Film film) {
-        this.film = film;
-    }
-
-    public BigDecimal getPrixLocation() {
-        return prixLocation;
-    }
-
-    public void setPrixLocation(BigDecimal prixLocation) {
-        this.prixLocation = prixLocation;
-    }
-
-    public int getDureeLocationJours() {
-        return dureeLocationJours;
-    }
-
-    public void setDureeLocationJours(int dureeLocationJours) {
-        this.dureeLocationJours = dureeLocationJours;
-    }
-
-    public BigDecimal getPrixVente() {
-        return prixVente;
-    }
-
-    public void setPrixVente(BigDecimal prixVente) {
-        this.prixVente = prixVente;
-    }
-
-    public BigDecimal getCoutRemplacement() {
-        return coutRemplacement;
-    }
-
-    public void setCoutRemplacement(BigDecimal coutRemplacement) {
         this.coutRemplacement = coutRemplacement;
     }
 }

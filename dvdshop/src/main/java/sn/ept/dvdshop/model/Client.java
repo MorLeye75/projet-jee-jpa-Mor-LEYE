@@ -1,6 +1,10 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
@@ -10,6 +14,9 @@ import java.time.LocalDate;
  */
 @Entity
 @Table(name = "client", indexes = @Index(name = "idx_client_nom", columnList = "nom"))
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Client extends BaseEntity {
 
     @Column(nullable = false, length = 60)
@@ -38,80 +45,11 @@ public class Client extends BaseEntity {
     @Column(nullable = false)
     private boolean actif = true;
 
-    protected Client() {
-    }
-
     public Client(String prenom, String nom, String email, String telephone, Boutique boutiqueInscription) {
         this.prenom = prenom;
         this.nom = nom;
         this.email = email;
         this.telephone = telephone;
         this.boutiqueInscription = boutiqueInscription;
-    }
-
-    // --- accesseurs ---
-
-    public String getPrenom() {
-        return prenom;
-    }
-
-    public void setPrenom(String prenom) {
-        this.prenom = prenom;
-    }
-
-    public String getNom() {
-        return nom;
-    }
-
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getTelephone() {
-        return telephone;
-    }
-
-    public void setTelephone(String telephone) {
-        this.telephone = telephone;
-    }
-
-    public Adresse getAdresse() {
-        return adresse;
-    }
-
-    public void setAdresse(Adresse adresse) {
-        this.adresse = adresse;
-    }
-
-    public LocalDate getDateInscription() {
-        return dateInscription;
-    }
-
-    public void setDateInscription(LocalDate dateInscription) {
-        this.dateInscription = dateInscription;
-    }
-
-    public Boutique getBoutiqueInscription() {
-        return boutiqueInscription;
-    }
-
-    public void setBoutiqueInscription(Boutique boutiqueInscription) {
-        this.boutiqueInscription = boutiqueInscription;
-    }
-
-    public boolean isActif() {
-        return actif;
-    }
-
-    public void setActif(boolean actif) {
-        this.actif = actif;
     }
 }

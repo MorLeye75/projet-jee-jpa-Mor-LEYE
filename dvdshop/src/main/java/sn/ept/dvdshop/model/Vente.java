@@ -1,6 +1,10 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -13,6 +17,9 @@ import java.util.List;
  */
 @Entity
 @Table(name = "vente", indexes = @Index(name = "idx_vente_boutique_date", columnList = "boutique_id, date_vente"))
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Vente extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -35,10 +42,8 @@ public class Vente extends BaseEntity {
     private BigDecimal montantTotal = BigDecimal.ZERO;
 
     @OneToMany(mappedBy = "vente", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Setter(AccessLevel.NONE)
     private List<LigneVente> lignes = new ArrayList<>();
-
-    protected Vente() {
-    }
 
     public Vente(Boutique boutique, Client client, Employe employe, LocalDateTime dateVente) {
         this.boutique = boutique;
@@ -51,51 +56,5 @@ public class Vente extends BaseEntity {
         lignes.add(new LigneVente(this, exemplaire, prix));
         montantTotal = montantTotal.add(prix);
         exemplaire.setStatut(Enums.StatutExemplaire.VENDU);
-    }
-
-    // --- accesseurs ---
-
-    public Boutique getBoutique() {
-        return boutique;
-    }
-
-    public void setBoutique(Boutique boutique) {
-        this.boutique = boutique;
-    }
-
-    public Client getClient() {
-        return client;
-    }
-
-    public void setClient(Client client) {
-        this.client = client;
-    }
-
-    public Employe getEmploye() {
-        return employe;
-    }
-
-    public void setEmploye(Employe employe) {
-        this.employe = employe;
-    }
-
-    public LocalDateTime getDateVente() {
-        return dateVente;
-    }
-
-    public void setDateVente(LocalDateTime dateVente) {
-        this.dateVente = dateVente;
-    }
-
-    public BigDecimal getMontantTotal() {
-        return montantTotal;
-    }
-
-    public void setMontantTotal(BigDecimal montantTotal) {
-        this.montantTotal = montantTotal;
-    }
-
-    public List<LigneVente> getLignes() {
-        return lignes;
     }
 }

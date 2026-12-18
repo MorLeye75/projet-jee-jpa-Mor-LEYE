@@ -1,6 +1,10 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import sn.ept.dvdshop.model.Enums.StatutExemplaire;
@@ -15,6 +19,9 @@ import java.time.LocalDate;
 @Table(name = "exemplaire", indexes = {
         @Index(name = "idx_exemplaire_boutique_film", columnList = "boutique_id, film_id"),
         @Index(name = "idx_exemplaire_statut", columnList = "statut")})
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Exemplaire extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -36,55 +43,10 @@ public class Exemplaire extends BaseEntity {
     @Column(name = "date_acquisition")
     private LocalDate dateAcquisition;
 
-    protected Exemplaire() {
-    }
-
     public Exemplaire(Film film, Boutique boutique, String codeBarre) {
         this.film = film;
         this.boutique = boutique;
         this.codeBarre = codeBarre;
         this.dateAcquisition = LocalDate.now();
-    }
-
-    // --- accesseurs ---
-
-    public Film getFilm() {
-        return film;
-    }
-
-    public void setFilm(Film film) {
-        this.film = film;
-    }
-
-    public Boutique getBoutique() {
-        return boutique;
-    }
-
-    public void setBoutique(Boutique boutique) {
-        this.boutique = boutique;
-    }
-
-    public String getCodeBarre() {
-        return codeBarre;
-    }
-
-    public void setCodeBarre(String codeBarre) {
-        this.codeBarre = codeBarre;
-    }
-
-    public StatutExemplaire getStatut() {
-        return statut;
-    }
-
-    public void setStatut(StatutExemplaire statut) {
-        this.statut = statut;
-    }
-
-    public LocalDate getDateAcquisition() {
-        return dateAcquisition;
-    }
-
-    public void setDateAcquisition(LocalDate dateAcquisition) {
-        this.dateAcquisition = dateAcquisition;
     }
 }

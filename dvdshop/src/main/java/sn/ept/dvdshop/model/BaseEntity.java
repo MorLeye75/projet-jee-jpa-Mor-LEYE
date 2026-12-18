@@ -1,6 +1,7 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -13,6 +14,7 @@ import java.time.Instant;
  * - version pour le verrouillage optimiste (plusieurs boutiques modifient les mêmes données).
  */
 @MappedSuperclass
+@Getter
 public abstract class BaseEntity {
 
     @Id
@@ -29,22 +31,4 @@ public abstract class BaseEntity {
 
     @Version
     private Long version;
-
-    // --- accesseurs ---
-
-    public Long getId() {
-        return id;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public Instant getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public Long getVersion() {
-        return version;
-    }
 }

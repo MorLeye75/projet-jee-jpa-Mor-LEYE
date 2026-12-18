@@ -1,6 +1,10 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import sn.ept.dvdshop.model.Enums.Bonus;
@@ -16,6 +20,9 @@ import java.util.Set;
  */
 @Entity
 @Table(name = "film", indexes = @Index(name = "idx_film_titre", columnList = "titre"))
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Film extends BaseEntity {
 
     @Column(nullable = false, length = 200)
@@ -48,6 +55,7 @@ public class Film extends BaseEntity {
     @JoinTable(name = "film_categorie",
             joinColumns = @JoinColumn(name = "film_id"),
             inverseJoinColumns = @JoinColumn(name = "categorie_id"))
+    @Setter(AccessLevel.NONE)
     private Set<Categorie> categories = new HashSet<>();
 
     /** Table d'association film_acteur (clé primaire composée film_id + acteur_id). */
@@ -55,6 +63,7 @@ public class Film extends BaseEntity {
     @JoinTable(name = "film_acteur",
             joinColumns = @JoinColumn(name = "film_id"),
             inverseJoinColumns = @JoinColumn(name = "acteur_id"))
+    @Setter(AccessLevel.NONE)
     private Set<Acteur> acteurs = new HashSet<>();
 
     /** Remplace la colonne SET special_features par une vraie table film_bonus (1FN). */
@@ -63,10 +72,8 @@ public class Film extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR) // VARCHAR et non le type MySQL ENUM
     @Column(name = "bonus", length = 20)
+    @Setter(AccessLevel.NONE)
     private Set<Bonus> bonus = new HashSet<>();
-
-    protected Film() {
-    }
 
     public Film(String titre, String description, Integer anneeSortie, Integer dureeMinutes,
                 Classification classification, Langue langue) {
@@ -81,75 +88,5 @@ public class Film extends BaseEntity {
     public void ajouterActeur(Acteur acteur) {
         acteurs.add(acteur);
         acteur.getFilms().add(this);
-    }
-
-    // --- accesseurs ---
-
-    public String getTitre() {
-        return titre;
-    }
-
-    public void setTitre(String titre) {
-        this.titre = titre;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public Integer getAnneeSortie() {
-        return anneeSortie;
-    }
-
-    public void setAnneeSortie(Integer anneeSortie) {
-        this.anneeSortie = anneeSortie;
-    }
-
-    public Integer getDureeMinutes() {
-        return dureeMinutes;
-    }
-
-    public void setDureeMinutes(Integer dureeMinutes) {
-        this.dureeMinutes = dureeMinutes;
-    }
-
-    public Classification getClassification() {
-        return classification;
-    }
-
-    public void setClassification(Classification classification) {
-        this.classification = classification;
-    }
-
-    public Langue getLangue() {
-        return langue;
-    }
-
-    public void setLangue(Langue langue) {
-        this.langue = langue;
-    }
-
-    public Langue getLangueOriginale() {
-        return langueOriginale;
-    }
-
-    public void setLangueOriginale(Langue langueOriginale) {
-        this.langueOriginale = langueOriginale;
-    }
-
-    public Set<Categorie> getCategories() {
-        return categories;
-    }
-
-    public Set<Acteur> getActeurs() {
-        return acteurs;
-    }
-
-    public Set<Bonus> getBonus() {
-        return bonus;
     }
 }

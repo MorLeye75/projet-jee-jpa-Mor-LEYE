@@ -1,6 +1,10 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -10,6 +14,9 @@ import java.time.LocalDateTime;
 @Table(name = "location", indexes = {
         @Index(name = "idx_location_client", columnList = "client_id"),
         @Index(name = "idx_location_boutique_date", columnList = "boutique_id, date_location")})
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Location extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -41,9 +48,6 @@ public class Location extends BaseEntity {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal montant;
 
-    protected Location() {
-    }
-
     public Location(Exemplaire exemplaire, Client client, Employe employe, LocalDateTime dateLocation,
                     int dureeJours, BigDecimal montant) {
         this.exemplaire = exemplaire;
@@ -52,72 +56,6 @@ public class Location extends BaseEntity {
         this.boutique = exemplaire.getBoutique();
         this.dateLocation = dateLocation;
         this.dateRetourPrevue = dateLocation.plusDays(dureeJours);
-        this.montant = montant;
-    }
-
-    // --- accesseurs ---
-
-    public Exemplaire getExemplaire() {
-        return exemplaire;
-    }
-
-    public void setExemplaire(Exemplaire exemplaire) {
-        this.exemplaire = exemplaire;
-    }
-
-    public Client getClient() {
-        return client;
-    }
-
-    public void setClient(Client client) {
-        this.client = client;
-    }
-
-    public Employe getEmploye() {
-        return employe;
-    }
-
-    public void setEmploye(Employe employe) {
-        this.employe = employe;
-    }
-
-    public Boutique getBoutique() {
-        return boutique;
-    }
-
-    public void setBoutique(Boutique boutique) {
-        this.boutique = boutique;
-    }
-
-    public LocalDateTime getDateLocation() {
-        return dateLocation;
-    }
-
-    public void setDateLocation(LocalDateTime dateLocation) {
-        this.dateLocation = dateLocation;
-    }
-
-    public LocalDateTime getDateRetourPrevue() {
-        return dateRetourPrevue;
-    }
-
-    public void setDateRetourPrevue(LocalDateTime dateRetourPrevue) {
-        this.dateRetourPrevue = dateRetourPrevue;
-    }
-
-    public LocalDateTime getDateRetour() {
-        return dateRetour;
-    }
-
-    public void setDateRetour(LocalDateTime dateRetour) {
-        this.dateRetour = dateRetour;
-    }
-
-    public BigDecimal getMontant() {
-        return montant;
-    }
-
-    public void setMontant(BigDecimal montant) {
         this.montant = montant;
     }
 }

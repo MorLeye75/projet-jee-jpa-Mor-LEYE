@@ -1,12 +1,19 @@
 package sn.ept.dvdshop.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import sn.ept.dvdshop.model.Enums.Role;
 
 @Entity
 @Table(name = "employe", indexes = @Index(name = "idx_employe_boutique", columnList = "boutique_id"))
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Employe extends BaseEntity {
 
     @Column(nullable = false, length = 60)
@@ -44,9 +51,6 @@ public class Employe extends BaseEntity {
     @Column(nullable = false)
     private boolean actif = true;
 
-    protected Employe() {
-    }
-
     public Employe(String prenom, String nom, String email, Boutique boutique, Role role, String login) {
         this.prenom = prenom;
         this.nom = nom;
@@ -54,87 +58,5 @@ public class Employe extends BaseEntity {
         this.boutique = boutique;
         this.role = role;
         this.login = login;
-    }
-
-    // --- accesseurs ---
-
-    public String getPrenom() {
-        return prenom;
-    }
-
-    public void setPrenom(String prenom) {
-        this.prenom = prenom;
-    }
-
-    public String getNom() {
-        return nom;
-    }
-
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getTelephone() {
-        return telephone;
-    }
-
-    public void setTelephone(String telephone) {
-        this.telephone = telephone;
-    }
-
-    public Adresse getAdresse() {
-        return adresse;
-    }
-
-    public void setAdresse(Adresse adresse) {
-        this.adresse = adresse;
-    }
-
-    public Boutique getBoutique() {
-        return boutique;
-    }
-
-    public void setBoutique(Boutique boutique) {
-        this.boutique = boutique;
-    }
-
-    public Role getRole() {
-        return role;
-    }
-
-    public void setRole(Role role) {
-        this.role = role;
-    }
-
-    public String getLogin() {
-        return login;
-    }
-
-    public void setLogin(String login) {
-        this.login = login;
-    }
-
-    public String getMotDePasseHash() {
-        return motDePasseHash;
-    }
-
-    public void setMotDePasseHash(String motDePasseHash) {
-        this.motDePasseHash = motDePasseHash;
-    }
-
-    public boolean isActif() {
-        return actif;
-    }
-
-    public void setActif(boolean actif) {
-        this.actif = actif;
     }
 }
