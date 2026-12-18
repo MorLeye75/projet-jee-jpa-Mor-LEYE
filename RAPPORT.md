@@ -6,7 +6,7 @@ date: "18 décembre 2026"
 lang: fr
 ---
 
-**Dépôt GitHub :** [lien à compléter]
+**Dépôt GitHub :** <https://github.com/MorLeye75/projet-jee-jpa-Mor-LEYE>
 
 **Environnement utilisé :** Windows 11, MySQL Server 8.0.44, JDK 25 (compilation en Java 21), Maven 3.9.12,
 Hibernate ORM 7.4.18, Hibernate Tools 7.3.13, Spring Boot 4.2.1.

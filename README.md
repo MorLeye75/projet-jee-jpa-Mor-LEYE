@@ -1,6 +1,6 @@
 # Projet JEE / JPA — Boutique de DVD
 
-Projet DIC2 GIT — École Polytechnique de Thiès — 2026/2027.
+Projet DIC2 GIT — École Polytechnique de Thiès — 2026/2027 — **Mor LEYE**.
 
 Le rapport complet est dans [RAPPORT.md](RAPPORT.md) (versions [PDF](rapport/Rapport_Projet_JPA.pdf) et
 [Word](rapport/Rapport_Projet_JPA.docx)).
