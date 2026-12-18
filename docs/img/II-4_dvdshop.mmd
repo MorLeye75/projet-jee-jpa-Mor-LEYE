@@ -1,0 +1,221 @@
+erDiagram
+    acteur {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        varchar(60) nom
+        varchar(60) prenom
+    }
+    boutique {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        bit active
+        varchar(10) code_postal
+        varchar(120) adresse_ligne1
+        varchar(120) adresse_ligne2
+        varchar(60) quartier
+        varchar(10) code UK
+        varchar(3) devise
+        varchar(80) nom
+        varchar(20) telephone
+        bigint ville_id FK
+    }
+    categorie {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        varchar(40) nom UK
+    }
+    client {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        bit actif
+        varchar(10) code_postal
+        varchar(120) adresse_ligne1
+        varchar(120) adresse_ligne2
+        varchar(60) quartier
+        date date_inscription
+        varchar(120) email UK
+        varchar(60) nom
+        varchar(60) prenom
+        varchar(20) telephone
+        bigint ville_id FK
+        bigint boutique_inscription_id FK
+    }
+    employe {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        bit actif
+        varchar(10) code_postal
+        varchar(120) adresse_ligne1
+        varchar(120) adresse_ligne2
+        varchar(60) quartier
+        varchar(120) email UK
+        varchar(50) login UK
+        varchar(100) mot_de_passe_hash
+        varchar(60) nom
+        varchar(60) prenom
+        varchar(20) role
+        varchar(20) telephone
+        bigint ville_id FK
+        bigint boutique_id FK
+    }
+    exemplaire {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        varchar(30) code_barre UK
+        date date_acquisition
+        varchar(20) statut
+        bigint boutique_id FK
+        bigint film_id FK
+    }
+    film {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        int annee_sortie
+        varchar(10) classification
+        varchar(2000) description
+        int duree_minutes
+        varchar(200) titre
+        bigint langue_id FK
+        bigint langue_originale_id FK
+    }
+    film_acteur {
+        bigint film_id PK,FK
+        bigint acteur_id PK,FK
+    }
+    film_bonus {
+        bigint film_id FK
+        varchar(20) bonus
+    }
+    film_categorie {
+        bigint film_id PK,FK
+        bigint categorie_id PK,FK
+    }
+    langue {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        varchar(5) code UK
+        varchar(40) nom
+    }
+    ligne_vente {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        decimal prix_unitaire
+        bigint exemplaire_id FK,UK
+        bigint vente_id FK
+    }
+    location {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        datetime date_location
+        datetime date_retour
+        datetime date_retour_prevue
+        decimal montant
+        bigint boutique_id FK
+        bigint client_id FK
+        bigint employe_id FK
+        bigint exemplaire_id FK
+    }
+    paiement {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        datetime date_paiement
+        varchar(20) mode
+        decimal montant
+        bigint boutique_id FK
+        bigint client_id FK
+        bigint employe_id FK
+        bigint location_id FK
+        bigint vente_id FK
+    }
+    pays {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        varchar(2) code_iso UK
+        varchar(60) nom UK
+    }
+    tarif_film {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        decimal cout_remplacement
+        int duree_location_jours
+        decimal prix_location
+        decimal prix_vente
+        bigint boutique_id FK
+        bigint film_id FK
+    }
+    vente {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        datetime date_vente
+        decimal montant_total
+        bigint boutique_id FK
+        bigint client_id FK
+        bigint employe_id FK
+    }
+    ville {
+        bigint id PK
+        datetime created_at
+        datetime updated_at
+        bigint version
+        varchar(80) nom
+        bigint pays_id FK
+    }
+    ville |o--o{ boutique : "ville_id"
+    boutique |o--o{ client : "boutique_inscription_id"
+    ville |o--o{ client : "ville_id"
+    boutique ||--o{ employe : "boutique_id"
+    ville |o--o{ employe : "ville_id"
+    boutique ||--o{ exemplaire : "boutique_id"
+    film ||--o{ exemplaire : "film_id"
+    langue ||--o{ film : "langue_id"
+    langue |o--o{ film : "langue_originale_id"
+    acteur ||--o{ film_acteur : "acteur_id"
+    film ||--o{ film_acteur : "film_id"
+    film ||--o{ film_bonus : "film_id"
+    categorie ||--o{ film_categorie : "categorie_id"
+    film ||--o{ film_categorie : "film_id"
+    exemplaire ||--o| ligne_vente : "exemplaire_id"
+    vente ||--o{ ligne_vente : "vente_id"
+    boutique ||--o{ location : "boutique_id"
+    client ||--o{ location : "client_id"
+    employe ||--o{ location : "employe_id"
+    exemplaire ||--o{ location : "exemplaire_id"
+    boutique ||--o{ paiement : "boutique_id"
+    client |o--o{ paiement : "client_id"
+    employe ||--o{ paiement : "employe_id"
+    location |o--o{ paiement : "location_id"
+    vente |o--o{ paiement : "vente_id"
+    boutique ||--o{ tarif_film : "boutique_id"
+    film ||--o{ tarif_film : "film_id"
+    boutique ||--o{ vente : "boutique_id"
+    client |o--o{ vente : "client_id"
+    employe ||--o{ vente : "employe_id"
+    pays ||--o{ ville : "pays_id"

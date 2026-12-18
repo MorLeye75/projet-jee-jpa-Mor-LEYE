@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-reverse-engineering PUBLIC
+        "-//Hibernate/Hibernate Reverse Engineering DTD 3.0//EN"
+        "http://hibernate.org/dtd/hibernate-reverse-engineering-3.0.dtd">
+<!--
+  Sélection des tables à générer : les 3 schémas (catalogues MySQL) de la boutique.
+  Les vues sont exclues : ce ne sont pas des entités (pas de clé primaire).
+-->
+<hibernate-reverse-engineering>
+    <schema-selection match-catalog="client"/>
+    <schema-selection match-catalog="boutique"/>
+    <schema-selection match-catalog="stock"/>
+
+    <table-filter match-catalog="client"   match-name="customer_list"              exclude="true"/>
+    <table-filter match-catalog="boutique" match-name="staff_list"                 exclude="true"/>
+    <table-filter match-catalog="boutique" match-name="sales_by_store"             exclude="true"/>
+    <table-filter match-catalog="boutique" match-name="sales_by_film_category"     exclude="true"/>
+    <table-filter match-catalog="stock"    match-name="film_list"                  exclude="true"/>
+    <table-filter match-catalog="stock"    match-name="nicer_but_slower_film_list" exclude="true"/>
+    <table-filter match-catalog="stock"    match-name="actor_info"                 exclude="true"/>
+</hibernate-reverse-engineering>

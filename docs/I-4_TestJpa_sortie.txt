@@ -1,0 +1,21 @@
+
+=== Nombre de lignes par entité ===
+Actor             200
+Address           603
+Category           16
+City              600
+Country           109
+Customer          599
+Film             1001
+FilmActor        5462
+FilmCategory     1000
+FilmText         1001
+Inventory        4581
+Language            6
+Payment         16044
+Rental          16044
+Staff               2
+Store               2
+
+=== Film inséré en I-2 (navigation dans les relations) ===
+id=1001, titre=TERANGA EXPRESS, langue=French, note=PG-13, bonus=Trailers,Behind the Scenes

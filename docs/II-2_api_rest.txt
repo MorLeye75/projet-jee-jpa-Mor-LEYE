@@ -1,0 +1,8 @@
+$ curl http://localhost:8080/api/boutiques
+[{"id":1,"code":"DKR01","nom":"DVD Shop Plateau","ville":"Dakar","devise":"XOF"},{"id":2,"code":"THS01","nom":"DVD Shop Thiès","ville":"Thiès","devise":"XOF"}]
+
+$ curl http://localhost:8080/api/boutiques/1/catalogue   (Dakar)
+[{"filmId":2,"titre":"Academy Dinosaur","prixLocation":1000.00,"dureeLocationJours":3,"prixVente":5000.00,"devise":"XOF","exemplairesDisponibles":0},{"filmId":1,"titre":"Teranga Express","prixLocation":1500.00,"dureeLocationJours":3,"prixVente":7500.00,"devise":"XOF","exemplairesDisponibles":1}]
+
+$ curl http://localhost:8080/api/boutiques/2/catalogue   (Thiès)
+[{"filmId":2,"titre":"Academy Dinosaur","prixLocation":750.00,"dureeLocationJours":4,"prixVente":null,"devise":"XOF","exemplairesDisponibles":1},{"filmId":3,"titre":"Le Roi de Thiès","prixLocation":1000.00,"dureeLocationJours":3,"prixVente":5500.00,"devise":"XOF","exemplairesDisponibles":1},{"filmId":1,"titre":"Teranga Express","prixLocation":1000.00,"dureeLocationJours":5,"prixVente":6000.00,"devise":"XOF","exemplairesDisponibles":0}]

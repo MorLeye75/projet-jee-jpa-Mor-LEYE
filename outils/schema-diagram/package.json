@@ -1,0 +1,10 @@
+{
+  "name": "schema-diagram",
+  "private": true,
+  "description": "Reverse engineering MySQL -> diagramme ER (Mermaid) -> PNG/PDF",
+  "type": "module",
+  "dependencies": {
+    "mermaid": "^11.0.0",
+    "puppeteer-core": "^24.0.0"
+  }
+}

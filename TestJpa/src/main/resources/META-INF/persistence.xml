@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <!-- Unité de persistance standalone (RESOURCE_LOCAL : pas de serveur d'application) -->
+    <persistence-unit name="dvdPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Entités générées par reverse engineering (schémas client, boutique, stock) -->
+        <class>sn.ept.testjpa.entities.Actor</class>
+        <class>sn.ept.testjpa.entities.Address</class>
+        <class>sn.ept.testjpa.entities.Category</class>
+        <class>sn.ept.testjpa.entities.City</class>
+        <class>sn.ept.testjpa.entities.Country</class>
+        <class>sn.ept.testjpa.entities.Customer</class>
+        <class>sn.ept.testjpa.entities.Film</class>
+        <class>sn.ept.testjpa.entities.FilmActor</class>
+        <class>sn.ept.testjpa.entities.FilmCategory</class>
+        <class>sn.ept.testjpa.entities.FilmText</class>
+        <class>sn.ept.testjpa.entities.Inventory</class>
+        <class>sn.ept.testjpa.entities.Language</class>
+        <class>sn.ept.testjpa.entities.Payment</class>
+        <class>sn.ept.testjpa.entities.Rental</class>
+        <class>sn.ept.testjpa.entities.Staff</class>
+        <class>sn.ept.testjpa.entities.Store</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <!-- Pas de base par défaut dans l'URL : chaque entité précise son schéma (catalog) -->
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC"/>
+            <property name="jakarta.persistence.jdbc.user" value="jpa_user"/>
+            <property name="jakarta.persistence.jdbc.password" value="jpa_pass"/>
+
+            <!-- La base existe déjà : Hibernate ne doit RIEN créer ni modifier -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
+            <property name="hibernate.show_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>
