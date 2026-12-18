@@ -2,11 +2,7 @@
 // Usage : node html2pdf.mjs <entree.html> <sortie.pdf>
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createRequire } from 'node:module';
-
-// puppeteer-core est installé dans ../schema-diagram (npm install)
-const require = createRequire(new URL('../schema-diagram/package.json', import.meta.url));
-const puppeteer = require('puppeteer-core');
+import puppeteer from 'puppeteer-core';   // npm install dans outils/rapport
 
 const [, , input, output] = process.argv;
 const chrome = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';

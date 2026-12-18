@@ -1,0 +1,17 @@
+Schémas : ['dvdshop'] ; sortie : C:\Users\Mor\Desktop\projetJpa\projet-jee-jpa\docs\workbench\II-4_workbench_dvdshop
+OK   DbMySQLRE.connect -> 1
+OK   DbMySQLRE.reverseEngineer -> <grt.classes.db_mysql_Catalog object at 0x0000025CF1AB3150>
+     schéma dvdshop : 18 tables, 31 clés étrangères
+OK   Workbench.newDocument -> 0
+     diagrammes avant : 0
+OK   WbModel.createDiagramWithCatalog -> 0
+     diagramme 'EER dvdshop' : 18 figures
+OK   WbModel.autolayout -> 0
+OK   Workbench.activateDiagram -> 0
+OK   Workbench.exportDiagramToPng -> 0
+OK   Workbench.exportPDF -> 0
+OK   Workbench.saveModelAs -> 0
+     .png : 185119
+     .pdf : 43954
+     .mwb : 35958
+FIN

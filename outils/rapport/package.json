@@ -1,0 +1,9 @@
+{
+  "name": "rapport-pdf",
+  "private": true,
+  "description": "Conversion du rapport HTML (pandoc) en PDF avec Chrome",
+  "type": "module",
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

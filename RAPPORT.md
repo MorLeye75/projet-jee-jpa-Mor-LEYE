@@ -18,8 +18,8 @@ Hibernate ORM 7.4.18, Hibernate Tools 7.3.13, Spring Boot 4.2.1.
 | `sql/` | Scripts de restauration fournis + script d'insertion du nouveau film | I-1, I-2, I-3 |
 | `TestJpa/` | Projet JPA standalone (entités générées depuis la base, `ListActeur`) | I-4, I-5 |
 | `dvdshop/` | Projet Spring Boot « from scratch » multi-boutiques | II-2, II-3 |
-| `outils/schema-diagram/` | Reverse engineering MySQL → diagramme PNG/PDF | II-4 |
-| `docs/` | Sorties d'exécution, DDL généré, diagrammes | toutes |
+| `outils/workbench/` | Script MySQL Workbench : reverse engineering → diagramme EER PNG/PDF + modèle `.mwb` | II-4 |
+| `docs/` | Sorties d'exécution, DDL généré, diagrammes Workbench (`docs/workbench/`) | toutes |
 
 # Partie I — Restauration et accès JPA à la base existante
 
@@ -349,7 +349,7 @@ La sortie complète est dans `docs/I-5_ListActeur_sortie.txt`.
 
 ## II-1) Limites du modèle existant (20 pts)
 
-![Modèle existant obtenu par reverse engineering de la base restaurée](docs/img/I_schema_existant.png)
+![Modèle existant (schémas client, boutique, stock) obtenu par reverse engineering avec MySQL Workbench](docs/workbench/I_workbench_modele_existant.png)
 
 Le propriétaire veut gérer **plusieurs boutiques** avec une application Spring Boot + Angular. Le modèle actuel
 pose des problèmes de conception, de gestion multi-boutiques, de capacité, de portabilité et de sécurité.
@@ -596,28 +596,64 @@ Le test `DvdshopApplicationTests` (`./mvnw test`) démarre le contexte Spring co
 
 ## II-4) Affichage et export du schéma en PNG / PDF (10 pts)
 
-MySQL Workbench est un outil graphique ; pour obtenir un résultat reproductible, j'ai utilisé « un autre outil »
-comme le permet l'énoncé, écrit pour l'occasion dans `outils/schema-diagram/` :
+Le schéma a été obtenu avec **MySQL Workbench 8.0.44**, par la fonction *Database → Reverse Engineer*, puis exporté
+en PNG et en PDF.
 
-1. `gen_er.py` fait le **reverse engineering** : il interroge `information_schema` (`TABLES`, `COLUMNS`,
-   `KEY_COLUMN_USAGE`) et produit un diagramme entité-relation au format Mermaid (`.mmd`) : colonnes avec type,
-   marqueurs PK / FK / UK, une relation par clé étrangère avec sa cardinalité (`||--o{` : obligatoire / plusieurs,
-   `|o--o{` : clé étrangère facultative) ;
-2. `render.mjs` rend ce diagramme dans Chrome (headless, via puppeteer-core) et l'exporte en **PNG** et en **PDF**.
+### Procédure dans Workbench
 
-```bash
-cd outils/schema-diagram && npm install
-python gen_er.py ../../docs/img/II-4_dvdshop.mmd dvdshop
-node render.mjs ../../docs/img/II-4_dvdshop.mmd ../../docs/img/II-4_schema_dvdshop "Base dvdshop"
+1. *Database → Reverse Engineer…* ; connexion `127.0.0.1:3306`, utilisateur `jpa_user` ;
+2. sélection du schéma `dvdshop` ; import des objets **tables** (les vues, triggers et routines ne sont pas
+   nécessaires pour le diagramme) ; option « placer les objets importés sur un diagramme » ;
+3. Workbench crée un modèle EER contenant les 18 tables et leurs 31 relations, disposées automatiquement
+   (*Arrange → Autolayout*) ;
+4. *File → Export → Export as PNG…* et *Export as Single-Page PDF…* ; *File → Save Model* pour le fichier `.mwb`.
+
+### Automatisation
+
+Pour que le résultat soit reproductible, ces étapes ont été scriptées avec le moteur Python intégré à Workbench
+(`outils/workbench/reverse_engineer_wb.py`). Le script appelle les mêmes modules que l'assistant :
+`DbMySQLRE.connect` et `DbMySQLRE.reverseEngineer` pour le reverse engineering,
+`WbModel.createDiagramWithCatalog` et `WbModel.autolayout` pour le diagramme, puis `Workbench.exportDiagramToPng`,
+`Workbench.exportPDF` et `Workbench.saveModelAs` pour les exports. Workbench doit être fermé (une seule instance
+autorisée) :
+
+```powershell
+cd outils\workbench
+.\run_reverse.ps1 -Schemas dvdshop -Nom II-4_workbench_dvdshop
+# lance : MySQLWorkbench.exe --run-script reverse_engineer_wb.py --quit-when-done
 ```
 
-Fichiers produits : `docs/img/II-4_schema_dvdshop.png` et `docs/img/II-4_schema_dvdshop.pdf` (et, pour
-comparaison, `docs/img/I_schema_existant.png/.pdf` pour l'ancien modèle).
+Journal d'exécution (`docs/workbench/II-4_workbench_dvdshop.log`) :
 
-Procédure équivalente sous MySQL Workbench : *Database → Reverse Engineer…*, connexion `localhost` / `jpa_user`,
-choisir le schéma `dvdshop`, importer toutes les tables, puis *File → Export → Export as PNG / PDF*.
+```text
+OK   DbMySQLRE.connect -> 1
+OK   DbMySQLRE.reverseEngineer
+     schéma dvdshop : 18 tables, 31 clés étrangères
+OK   Workbench.newDocument
+OK   WbModel.createDiagramWithCatalog
+     diagramme 'EER dvdshop' : 18 figures
+OK   WbModel.autolayout
+OK   Workbench.exportDiagramToPng
+OK   Workbench.exportPDF
+OK   Workbench.saveModelAs
+```
 
-![Schéma de la base dvdshop généré par Hibernate (reverse engineering)](docs/img/II-4_schema_dvdshop.png)
+Fichiers produits dans `docs/workbench/` :
+
+| Fichier | Contenu |
+|---|---|
+| `II-4_workbench_dvdshop.png` | diagramme EER de la base `dvdshop` (PNG) |
+| `II-4_workbench_dvdshop.pdf` | même diagramme en PDF (une page) |
+| `II-4_workbench_dvdshop.mwb` | modèle Workbench, à ouvrir avec *File → Open Model* |
+| `I_workbench_modele_existant.*` | même traitement sur l'ancienne base (`client`, `boutique`, `stock`) |
+
+![Diagramme EER de la base dvdshop, obtenu par reverse engineering avec MySQL Workbench](docs/workbench/II-4_workbench_dvdshop.png)
+
+Lecture du diagramme (notation Workbench) : la clé jaune indique la clé primaire ; le losange bleu une colonne
+obligatoire (`NOT NULL`), le losange blanc une colonne facultative ; le losange rouge une clé étrangère (plein si
+obligatoire, évidé si facultative, par exemple `vente.client_id`) ; un trait plein relie
+une table dont la clé étrangère fait partie de la clé primaire (`film_acteur`, `film_categorie`), un trait
+pointillé une relation non identifiante ; la « patte d'oie » marque le côté « plusieurs ».
 
 On retrouve sur le diagramme les choix de II-2 : `tarif_film` et `exemplaire` relient `film` et `boutique`, le
 client est indépendant de la boutique, `vente`/`ligne_vente` s'ajoutent à `location`, `paiement` est rattaché à

@@ -12,12 +12,12 @@ Le rapport complet est dans [RAPPORT.md](RAPPORT.md) (versions [PDF](rapport/Rap
 | [`sql/`](sql) | Sauvegarde fournie (`01_schema.sql`, `02_data.sql`) et insertion d'un film (`03_insert_film.sql`) | I-1, I-2, I-3 |
 | [`TestJpa/`](TestJpa) | Projet JPA standalone : entités générées depuis la base, `TestJpa`, `ListActeur` | I-4, I-5 |
 | [`dvdshop/`](dvdshop) | Projet Spring Boot multi-boutiques (mapping, génération du schéma, API REST) | II-2, II-3 |
-| [`outils/schema-diagram/`](outils/schema-diagram) | Reverse engineering MySQL → diagramme ER PNG/PDF | II-4 |
-| [`docs/`](docs) | Sorties d'exécution, DDL généré, diagrammes | — |
+| [`outils/workbench/`](outils/workbench) | Script MySQL Workbench : reverse engineering → diagramme EER PNG/PDF + modèle `.mwb` | II-4 |
+| [`docs/`](docs) | Sorties d'exécution, DDL généré, diagrammes Workbench ([`docs/workbench/`](docs/workbench)) | — |
 
 ## Prérequis
 
-MySQL 8, JDK 21+, Maven 3.9+ (Node.js et Python pour les diagrammes uniquement).
+MySQL 8, JDK 21+, Maven 3.9+, MySQL Workbench 8.0 (diagrammes), pandoc + Node.js (export du rapport).
 
 ## Exécution
 
@@ -49,11 +49,14 @@ cd ../dvdshop
 ./mvnw spring-boot:run
 # API : http://localhost:8080/api/boutiques  et  http://localhost:8080/api/boutiques/1/catalogue
 
-# II-4 : diagramme de la base dvdshop en PNG + PDF
-cd ../outils/schema-diagram
-npm install
-python gen_er.py ../../docs/img/II-4_dvdshop.mmd dvdshop
-node render.mjs ../../docs/img/II-4_dvdshop.mmd ../../docs/img/II-4_schema_dvdshop "Base dvdshop"
+# II-4 : reverse engineering MySQL Workbench (Workbench fermé) -> PNG + PDF + .mwb dans docs/workbench
+cd ../outils/workbench
+powershell -File run_reverse.ps1 -Schemas dvdshop -Nom II-4_workbench_dvdshop
+powershell -File run_reverse.ps1 -Schemas "client,boutique,stock" -Nom I_workbench_modele_existant
+
+# Rapport PDF + Word
+cd ../rapport && npm install && cd ../..
+bash outils/rapport/build.sh
 ```
 
 Les identifiants `jpa_user` / `jpa_pass` sont des identifiants de développement local uniquement.

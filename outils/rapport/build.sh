@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Régénère rapport/Rapport_Projet_JPA.pdf et .docx à partir de RAPPORT.md
-# Prérequis : pandoc, Node.js, Chrome, et "npm install" dans outils/schema-diagram
+# Prérequis : pandoc, Node.js, Chrome, et "npm install" dans outils/rapport
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
