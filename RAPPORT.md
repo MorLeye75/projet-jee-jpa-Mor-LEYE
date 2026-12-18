@@ -1,12 +1,10 @@
 ---
 title: "Projet JEE / JPA — Boutique de DVD"
 subtitle: "DIC2 Génie Informatique et Télécommunications — École Polytechnique de Thiès — 2026/2027"
-author: "[Prénom NOM de l'étudiant]"
+author: "Mor LEYE"
 date: "18 décembre 2026"
 lang: fr
 ---
-
-**Enseignant :** Dr Samba SIDIBE
 
 **Dépôt GitHub :** [lien à compléter]
 

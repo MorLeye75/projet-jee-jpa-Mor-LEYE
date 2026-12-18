@@ -1,9 +1,17 @@
 body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1f; max-width: none; margin: 0; padding: 0; }
-header#title-block-header { text-align: center; margin: 40px 0 30px; padding-bottom: 20px; border-bottom: 3px solid #1f4e79; }
-h1.title { font-size: 26pt; color: #1f4e79; margin-bottom: 6px; }
-p.subtitle { font-size: 12pt; color: #444; margin: 4px 0; }
-p.author { font-size: 13pt; font-weight: bold; margin: 14px 0 2px; }
-p.date { color: #666; }
+/* Page de garde (même en-tête que le sujet) ; le bloc titre de pandoc est remplacé par entete.html */
+header#title-block-header { display: none; }
+.couverture { font-family: Arial, Helvetica, sans-serif; color: #000; height: 245mm; position: relative; page-break-after: always; }
+.couverture .entete { display: flex; justify-content: space-between; align-items: center; margin-top: 20mm; }
+.couverture .enseignant { font-size: 14pt; line-height: 1.45; }
+.couverture .logo { width: 30mm; height: auto; }
+.couverture .departement { text-align: center; font-size: 15pt; margin-top: 14mm; line-height: 1.5; }
+.couverture .promo { font-size: 13pt; }
+.couverture .titre-projet { text-align: center; font-size: 28pt; font-weight: bold; margin-top: 40mm; }
+.couverture .sous-titre { text-align: center; font-size: 15pt; color: #333; margin-top: 4mm; }
+.couverture .realise { text-align: center; font-size: 13pt; margin-top: 35mm; line-height: 1.6; }
+.couverture .etudiant { font-size: 18pt; font-weight: bold; }
+.couverture .infos { position: absolute; bottom: 0; width: 100%; text-align: center; font-size: 11pt; color: #444; line-height: 1.6; }
 nav#TOC { page-break-after: always; }
 nav#TOC > ul { padding-left: 0; list-style: none; }
 nav#TOC ul ul { padding-left: 18px; list-style: none; }
